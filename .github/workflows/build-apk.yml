@@ -1,25 +1,39 @@
 name: Build FastMarket APK
+
 on:
   push:
     branches: [ "main", "master" ]
   pull_request:
   workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
         with:
-          distribution: temurin
+          distribution: 'temurin'
           java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x FastMarket/gradlew
+
       - name: Build debug APK
         working-directory: FastMarket
         run: ./gradlew assembleDebug --no-daemon
-      - uses: actions/upload-artifact@v4
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
         with:
-          name: fastmarket-debug-apk
+          name: FastMarket-Debug-APK
           path: FastMarket/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
