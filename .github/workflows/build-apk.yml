@@ -21,13 +21,12 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
-
-      - name: Grant Execute Permission for Gradlew
-        run: chmod +x FastMarket/gradlew
+        with:
+          gradle-version: 8.2
 
       - name: Build Debug APK
         working-directory: FastMarket
-        run: bash ./gradlew assembleDebug --no-daemon
+        run: gradle assembleDebug --no-daemon
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
