@@ -1,0 +1,229 @@
+{
+  "collections": [
+    {
+      "id": "fmusers00000001",
+      "name": "users",
+      "type": "base",
+      "system": false,
+      "fields": [
+        {
+          "name": "phone",
+          "type": "text",
+          "required": true,
+          "presentable": false,
+          "unique": false,
+          "options": {
+            "min": 7,
+            "max": 24,
+            "pattern": ""
+          }
+        },
+        {
+          "name": "full_name",
+          "type": "text",
+          "required": false,
+          "presentable": false,
+          "unique": false,
+          "options": {
+            "min": 0,
+            "max": 120,
+            "pattern": ""
+          }
+        },
+        {
+          "name": "referral_code",
+          "type": "text",
+          "required": true,
+          "presentable": false,
+          "unique": false,
+          "options": {
+            "min": 3,
+            "max": 32,
+            "pattern": ""
+          }
+        },
+        {
+          "name": "referred_by",
+          "type": "text",
+          "required": false,
+          "presentable": false,
+          "unique": false,
+          "options": {
+            "min": 0,
+            "max": 32,
+            "pattern": ""
+          }
+        },
+        {
+          "name": "successful_invites",
+          "type": "number",
+          "required": false,
+          "presentable": false,
+          "unique": false,
+          "options": {
+            "min": 0,
+            "max": null
+          }
+        },
+        {
+          "name": "is_active",
+          "type": "bool",
+          "required": false,
+          "presentable": false,
+          "unique": false,
+          "options": {}
+        }
+      ],
+      "indexes": [],
+      "listRule": null,
+      "viewRule": null,
+      "createRule": null,
+      "updateRule": null,
+      "deleteRule": null,
+      "options": {}
+    },
+    {
+      "id": "fmproducts00001",
+      "name": "products",
+      "type": "base",
+      "system": false,
+      "fields": [
+        {
+          "name": "title",
+          "type": "text",
+          "required": true,
+          "presentable": false,
+          "unique": false,
+          "options": {
+            "min": 1,
+            "max": 200,
+            "pattern": ""
+          }
+        },
+        {
+          "name": "retail_price",
+          "type": "number",
+          "required": true,
+          "presentable": false,
+          "unique": false,
+          "options": {
+            "min": 0,
+            "max": null
+          }
+        },
+        {
+          "name": "wholesale_price",
+          "type": "number",
+          "required": true,
+          "presentable": false,
+          "unique": false,
+          "options": {
+            "min": 0,
+            "max": null
+          }
+        },
+        {
+          "name": "required_invites",
+          "type": "number",
+          "required": true,
+          "presentable": false,
+          "unique": false,
+          "options": {
+            "min": 1,
+            "max": null
+          }
+        },
+        {
+          "name": "image",
+          "type": "text",
+          "required": false,
+          "presentable": false,
+          "unique": false,
+          "options": {
+            "min": 0,
+            "max": 1000,
+            "pattern": ""
+          }
+        }
+      ],
+      "indexes": [],
+      "listRule": null,
+      "viewRule": null,
+      "createRule": null,
+      "updateRule": null,
+      "deleteRule": null,
+      "options": {}
+    },
+    {
+      "id": "fmlocks00000001",
+      "name": "group_locks",
+      "type": "base",
+      "system": false,
+      "fields": [
+        {
+          "name": "user_phone",
+          "type": "text",
+          "required": true,
+          "presentable": false,
+          "unique": false,
+          "options": {
+            "min": 7,
+            "max": 24,
+            "pattern": ""
+          }
+        },
+        {
+          "name": "product_id",
+          "type": "text",
+          "required": true,
+          "presentable": false,
+          "unique": false,
+          "options": {
+            "min": 1,
+            "max": 64,
+            "pattern": ""
+          }
+        },
+        {
+          "name": "invite_code",
+          "type": "text",
+          "required": true,
+          "presentable": false,
+          "unique": false,
+          "options": {
+            "min": 3,
+            "max": 32,
+            "pattern": ""
+          }
+        },
+        {
+          "name": "joined_count",
+          "type": "number",
+          "required": false,
+          "presentable": false,
+          "unique": false,
+          "options": {
+            "min": 0,
+            "max": null
+          }
+        },
+        {
+          "name": "is_unlocked",
+          "type": "bool",
+          "required": false,
+          "presentable": false,
+          "unique": false,
+          "options": {}
+        }
+      ],
+      "indexes": [],
+      "listRule": null,
+      "viewRule": null,
+      "createRule": null,
+      "updateRule": null,
+      "deleteRule": null,
+      "options": {}
+    }
+  ],
+  "deleteMissing": false
+}

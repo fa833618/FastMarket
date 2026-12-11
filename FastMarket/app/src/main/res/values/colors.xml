@@ -1,0 +1,10 @@
+<resources>
+    <color name="fm_primary">#087E70</color>
+    <color name="fm_primary_dark">#056458</color>
+    <color name="fm_accent">#FFB547</color>
+    <color name="fm_background">#F5F8F7</color>
+    <color name="fm_surface">#FFFFFF</color>
+    <color name="fm_text">#18332F</color>
+    <color name="fm_muted">#71827E</color>
+    <color name="fm_success">#16845B</color>
+</resources>

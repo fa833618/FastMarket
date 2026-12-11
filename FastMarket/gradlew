@@ -1,0 +1,16 @@
+#!/bin/sh
+# Minimal Gradle 8.2 bootstrapper: downloads the official distribution then forwards all arguments.
+set -eu
+APP_HOME=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+VERSION=8.2
+CACHE_DIR="${GRADLE_USER_HOME:-$HOME/.gradle}/fastmarket-wrapper/gradle-$VERSION"
+GRADLE="$CACHE_DIR/gradle-$VERSION/bin/gradle"
+if [ ! -x "$GRADLE" ]; then
+  mkdir -p "$CACHE_DIR"
+  ZIP="$CACHE_DIR/gradle-$VERSION-bin.zip"
+  URL="https://services.gradle.org/distributions/gradle-$VERSION-bin.zip"
+  if command -v curl >/dev/null 2>&1; then curl -fsSL "$URL" -o "$ZIP"; elif command -v wget >/dev/null 2>&1; then wget -q "$URL" -O "$ZIP"; else echo "curl or wget required to bootstrap Gradle" >&2; exit 1; fi
+  unzip -q -o "$ZIP" -d "$CACHE_DIR"
+  rm -f "$ZIP"
+fi
+exec "$GRADLE" -p "$APP_HOME" "$@"

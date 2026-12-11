@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">فست‌مارکت</string>
+    <string name="profile_label">حساب کاربری</string>
+    <string name="safe_storage">نگهداری امن اطلاعات</string>
+    <string name="viral_badge">خرید گروهی محبوب</string>
+    <string name="product_title">هدفون بی‌سیم مدل Air Pro</string>
+    <string name="retail_price">قیمت خرده‌فروشی</string>
+    <string name="wholesale_price">قیمت شکار گروهی</string>
+    <string name="currency">تومان</string>
+    <string name="progress_template">%1$s نفر از %2$s نفر پیوستند</string>
+    <string name="join_hint">برای قفل‌شدن قیمت، دوستانت را دعوت کن</string>
+    <string name="share_invite">دعوت از دوستان</string>
+    <string name="share_text">من این پیشنهاد خرید گروهی را در فست‌مارکت پیدا کردم! برای بازشدن قیمت ویژه به گروه من بپیوند: %1$s</string>
+    <string name="share_title">دعوت به خرید گروهی</string>
+    <string name="invite_code">FM-7K2P</string>
+    <string name="joined_message">یک نفر به گروه شما پیوست!</string>
+    <string name="unlocked_message">عالی! قیمت گروهی برای شما فعال شد.</string>
+    <string name="mock_sync">اتصال نمایشی؛ برای همگام‌سازی API، آدرس PocketBase را تنظیم کنید.</string>
+</resources>

@@ -1,0 +1,12 @@
+<resources>
+    <style name="Theme.FastMarket" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/fm_primary</item>
+        <item name="colorOnPrimary">@color/fm_surface</item>
+        <item name="colorSecondary">@color/fm_accent</item>
+        <item name="android:colorBackground">@color/fm_background</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">@color/fm_background</item>
+        <item name="android:navigationBarColor">@color/fm_background</item>
+    </style>
+</resources>
