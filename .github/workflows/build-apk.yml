@@ -23,13 +23,14 @@ jobs:
         uses: gradle/actions/setup-gradle@v3
 
       - name: Grant Execute Permission for Gradlew
-        run: chmod +x gradlew
+        run: chmod +x FastMarket/gradlew
 
       - name: Build Debug APK
-        run: ./gradlew assembleDebug --no-daemon
+        working-directory: FastMarket
+        run: bash ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: FastMarket-Debug-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: FastMarket/app/build/outputs/apk/debug/*.apk
