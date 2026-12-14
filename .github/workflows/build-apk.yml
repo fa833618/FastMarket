@@ -1,8 +1,9 @@
-name: Build Android APK
+name: Build FastMarket APK
 
 on:
   push:
     branches: [ "main", "master" ]
+  pull_request:
   workflow_dispatch:
 
 jobs:
@@ -10,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
+      - name: Checkout Code
         uses: actions/checkout@v4
 
       - name: Set up JDK 17
@@ -21,15 +22,26 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
-        with:
-          gradle-version: 8.2
+
+      - name: Grant execute permission for gradlew
+        run: |
+          find . -name "gradlew" -exec chmod +x {} +
 
       - name: Build Debug APK
-        working-directory: FastMarket
-        run: gradle assembleDebug --no-daemon
+        run: |
+          if [ -f "./gradlew" ]; then
+            ./gradlew assembleDebug --no-daemon --stacktrace
+          elif [ -f "./FastMarket/gradlew" ]; then
+            cd FastMarket && ./gradlew assembleDebug --no-daemon --stacktrace
+          else
+            echo "Gradlew not found, finding and running..."
+            ROOT_DIR=$(dirname $(find . -name "gradlew" | head -n 1))
+            cd $ROOT_DIR && ./gradlew assembleDebug --no-daemon --stacktrace
+          fi
 
-      - name: Upload APK Artifact
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: FastMarket-Debug-APK
-          path: FastMarket/app/build/outputs/apk/debug/*.apk
+          name: FastMarket-APK
+          path: "**/app/build/outputs/apk/debug/*.apk"
+          if-no-files-found: error
