@@ -29,15 +29,9 @@ jobs:
 
       - name: Build Debug APK
         run: |
-          if [ -f "./gradlew" ]; then
-            ./gradlew assembleDebug --no-daemon --stacktrace
-          elif [ -f "./FastMarket/gradlew" ]; then
-            cd FastMarket && ./gradlew assembleDebug --no-daemon --stacktrace
-          else
-            echo "Gradlew not found, finding and running..."
-            ROOT_DIR=$(dirname $(find . -name "gradlew" | head -n 1))
-            cd $ROOT_DIR && ./gradlew assembleDebug --no-daemon --stacktrace
-          fi
+          ROOT_DIR=$(dirname $(find . -name "gradlew" | head -n 1))
+          cd $ROOT_DIR
+          ./gradlew clean assembleDebug --no-daemon --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
