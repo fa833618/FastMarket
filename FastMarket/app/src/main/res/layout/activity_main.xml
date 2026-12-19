@@ -1,24 +1,233 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/fm_background" android:fillViewport="true">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="22dp" android:layoutDirection="rtl">
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingBottom="22dp">
-            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="فست‌مارکت" android:textColor="@color/fm_primary" android:textSize="24sp" android:textStyle="bold" />
-            <TextView android:id="@+id/profileBadge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/badge_background" android:padding="10dp" android:text="حساب کاربری" android:textColor="@color/fm_primary_dark" android:textSize="13sp" />
-        </LinearLayout>
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/card_background" android:elevation="3dp" android:orientation="vertical" android:padding="20dp">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/badge_background" android:paddingHorizontal="12dp" android:paddingVertical="7dp" android:text="خرید گروهی محبوب" android:textColor="@color/fm_primary_dark" android:textSize="12sp" android:textStyle="bold" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="🎧" android:gravity="center" android:textSize="66sp" />
-            <TextView android:id="@+id/productTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="هدفون بی‌سیم مدل Air Pro" android:textColor="@color/fm_text" android:textSize="21sp" android:textStyle="bold" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="قیمت خرده‌فروشی" android:textColor="@color/fm_muted" android:textSize="13sp" />
-            <TextView android:id="@+id/retailPrice" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="۳٬۲۰۰٬۰۰۰ تومان" android:textColor="@color/fm_muted" android:textSize="16sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="قیمت شکار گروهی" android:textColor="@color/fm_primary_dark" android:textSize="14sp" android:textStyle="bold" />
-            <TextView android:id="@+id/wholesalePrice" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="۲٬۱۹۰٬۰۰۰ تومان" android:textColor="@color/fm_primary" android:textSize="30sp" android:textStyle="bold" />
-            <TextView android:id="@+id/groupProgressText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp" android:text="۲ نفر از ۳ نفر پیوستند" android:textColor="@color/fm_text" android:textSize="15sp" android:textStyle="bold" />
-            <ProgressBar android:id="@+id/groupProgress" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="12dp" android:layout_marginTop="9dp" android:max="3" android:progress="2" android:progressTint="@color/fm_primary" android:progressBackgroundTint="#DCE8E5" />
-            <TextView android:id="@+id/joinHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="برای قفل‌شدن قیمت، دوستانت را دعوت کن" android:textColor="@color/fm_muted" android:textSize="13sp" />
-            <com.google.android.material.button.MaterialButton android:id="@+id/shareButton" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="18dp" android:text="دعوت از دوستان" android:textSize="16sp" app:cornerRadius="14dp" xmlns:app="http://schemas.android.com/apk/res-auto" />
-        </LinearLayout>
-        <TextView android:id="@+id/safeStorageBadge" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:background="@drawable/safe_background" android:gravity="center" android:padding="14dp" android:text="✓ نگهداری امن اطلاعات" android:textColor="@color/fm_success" android:textSize="14sp" android:textStyle="bold" />
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:gravity="center" android:text="نمونهٔ آماده اتصال به PocketBase" android:textColor="@color/fm_muted" android:textSize="12sp" />
+<androidx.constraintlayout.widget.ConstraintLayout 
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0F172A"
+    android:layoutDirection="rtl">
+
+    <!-- Header: Night Supermarket -->
+    <LinearLayout
+        android:id="@+id/headerLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="20dp"
+        android:gravity="center_vertical"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="🌙 سوپرمارکت شبانه فست‌مارکت"
+            android:textColor="#38BDF8"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="#1E293B"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
+            android:text="ارسال شبانه فوری ⚡"
+            android:textColor="#F59E0B"
+            android:textSize="12sp" />
     </LinearLayout>
-</ScrollView>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toBottomOf="@id/headerLayout"
+        app:layout_constraintBottom_toTopOf="@id/bottomBar">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Banner تخفیف ویژه -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="140dp"
+                android:layout_marginBottom="20dp"
+                app:cardCornerRadius="16dp"
+                app:cardBackgroundColor="#1E293B">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🔥 پارتی شبانه تنقلات و انرژی‌زا"
+                        android:textColor="#F43F5E"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="تا ۵۰٪ تخفیف برای سفارش‌های بالای نیمه‌شب"
+                        android:textColor="#94A3B8"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- عنوان دسته‌بندی‌ها -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="دسته‌بندی‌های پرطرفدار شب"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="12dp" />
+
+            <!-- ردیف دسته‌بندی‌ها -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:weightSum="3"
+                android:layout_marginBottom="24dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="60dp"
+                    android:layout_weight="1"
+                    android:layout_margin="4dp"
+                    android:background="#1E293B"
+                    android:gravity="center"
+                    android:text="⚡ انرژی‌زا و نوشیدنی"
+                    android:textColor="#38BDF8"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="60dp"
+                    android:layout_weight="1"
+                    android:layout_margin="4dp"
+                    android:background="#1E293B"
+                    android:gravity="center"
+                    android:text="🍿 چیپس و پفک"
+                    android:textColor="#FBBF24"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="60dp"
+                    android:layout_weight="1"
+                    android:layout_margin="4dp"
+                    android:background="#1E293B"
+                    android:gravity="center"
+                    android:text="🍫 شکلات و قهوه"
+                    android:textColor="#F472B6"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <!-- محصول شکار شبانه -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="شکار شبانه (خرید گروهی)"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="12dp" />
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="16dp"
+                app:cardBackgroundColor="#1E293B">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="بسته شب‌زنده‌داری VIP (۴ عدد ردبول + چیپس پرینگلز)"
+                        android:textColor="#F8FAFC"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="12dp"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="قیمت شکار:"
+                            android:textColor="#94A3B8"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginRight="8dp"
+                            android:text="۳۲۰,۰۰۰ تومان"
+                            android:textColor="#10B981"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginRight="12dp"
+                            android:text="۴۵۰,۰۰۰"
+                            android:textColor="#64748B"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <Button
+                        android:id="@+id/btnOrder"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:layout_marginTop="16dp"
+                        android:backgroundTint="#F43F5E"
+                        android:text="سفارش فوری در سوپرمارکت شبانه"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- نوار پایین -->
+    <LinearLayout
+        android:id="@+id/bottomBar"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:background="#0B0F19"
+        android:orientation="horizontal"
+        android:gravity="center"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="سفارش‌ها تا ۴ صبح با پیک اختصاصی تحویل می‌شوند 🛵"
+            android:textColor="#94A3B8"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
